@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfoFenix - Recuperar senha</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="login">
+            <h1>Recuperar a senha</h1>
+            <p>Digite seu e-mail cadastrado para receber um link de redefinição.</p><br>
+            <input class="campos" type="email" placeholder="E-mail"><br>
+            <input id="entrar" type="button" value="Enviar link"><br>
+                <a href="login.html">Voltar para o login</a>
+        </div>
+        <div id="logo">
+            <img src="img/logo_extendida.jpeg" alt="Logo InfoFenix Informática">
+        </div>
+    </div>
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+    const enviarLinkBtn = document.querySelector('#entrar[value="Enviar link"]');
+    
+    if (enviarLinkBtn) {
+        enviarLinkBtn.addEventListener('click', function() {
+            const email = document.querySelector('.campos[type="email"]').value;
+            
+            const novoConteudo = `
+                <h1>Link enviado com sucesso!</h1>
+                <p>Enviamos um link de redefinição para "${email || 'usuario@exemplo.com'}". Verifique sua caixa de entrada e siga as instruções.</p><br>
+                <a href="pass-recover.html">Não recebeu? Reenviar link</a><br>
+                <input id="entrar" type="button" value="Voltar ao login">
+            `;
+            
+            const loginDiv = document.getElementById('login');
+            loginDiv.innerHTML = novoConteudo;
+        
+            const voltarLoginBtn = document.querySelector('#entrar[value="Voltar ao login"]');
+            if (voltarLoginBtn) {
+                voltarLoginBtn.addEventListener('click', function() {
+                    window.location.href = 'login.html';
+                });
+            }
+        });
+    }
+});
+    </script>
+</body>
+</html>

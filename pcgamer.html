@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfoFenix - Produtos</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icones -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: #ff6b00;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --light-bg: #f8f9fa;
+        }
+        
+        body {
+            background-color: #D7D1C3;
+            font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+        }
+        
+        .logo {
+            height: 65%;
+            width: 65%;
+        }
+        
+        .nav-link {
+            position: relative;
+            padding: 8px 15px !important;
+        }
+        .navbar-dark.bg-dark {
+            background-color: #000000 !important;
+        }
+        .nav-link:hover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            right: 15px;
+            height: 2px;
+            background: var(--secondary);
+        }
+        
+        .sort-section {
+            background: white;
+            border-radius: 8px;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin: 20px 0;
+        }
+        
+        .product-card {
+            background: white;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .product-header {
+            padding: 20px 20px 10px;
+            background: #f8f9fa;
+            text-align: center;
+            flex-grow: 1;
+        }
+        
+        .product-image {
+            max-width: 100%;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+        
+        .product-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .product-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+            min-height: 40px;
+        }
+        
+        .product-price {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .payment-option {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        
+        .installments {
+            font-weight: 600;
+            color: var(--success);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        .btn-comprar {
+            background: #ff6b00;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 90%;
+            padding: 8px 0; 
+            color: white; 
+            text-align: center;
+        }
+        
+        .btn-comprar:hover {
+            background: #e65c00;
+        }
+        
+        .footer {
+            background: var(--primary);
+            color: white;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+        
+        .footer-text {
+            font-weight: 800;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+        
+        .footer-text span {
+            color: var(--secondary);
+        }
+        
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #dee2e6, transparent);
+            margin: 30px 0;
+        }
+        
+        .brand-logo {
+            height: 40px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+        .icones{
+            text-align: center;
+        }
+        .icone-carrinho, .carrinho,.entrar{
+            font-size: 1.5rem;
+            width: 29%;
+        }
+        .containerpesquisa{
+            justify-items: center;
+        }
+        .pesquisar{
+            width: 400px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3">
+        <div class="container">
+            <div class="col-lg-2">
+                <img class="logo" src="img/logosimp.png" alt="Logo" class="img-fluid">
+            </div>
+            <div class="col-lg-7 containerpesquisa">
+                <form class="d-flex">
+                    <input type="search" class="form-control pesquisar" placeholder="Busque na InfoFenix">
+                </form>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse icones" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="bi bi-cpu me-1"></i> Hardware</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="pcgamer.html"><i class="bi bi-pc-display me-1"></i> PC Gamer</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="manutencao.html"><i class="bi bi-tools me-1"></i> Manutenção</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="blogs.html"><i class="bi bi-three-dots me-1"></i> Blogs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html"><i class="bi bi-telephone me-1"></i> Contato</a>
+                    </li>
+                    </ul>
+                </div>
+                </div>
+                    <div class="col-lg-1">
+                    </div>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li id="cor" class="nav-item">
+                        <a class="nav-link" href="login.html"><i class="bi bi-person-circle me-1"></i>Entre ou Cadastre-se</a>
+                    </li>
+                    <div class="col-lg-1">
+                    </div>
+                    <li id="cor" class="nav-item">
+                        <a class="nav-link" href="#"><i class="me-1"></i>Monte seu PC</a>
+                    </li>
+                    <div class="col-lg-1 carrinho">
+                        <li id="cor" class="nav-item">
+                            <a class="nav-link" href="cart.html"><i class="bi bi-basket me-1 icone-carrinho"></i></a> <!--adicionar o link do carrinho-->
+                        </li>
+                </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="d-flex align-items-center mb-4">
+            <label class="mb-0 me-2">Ordenar por:</label>
+            <select class="form-select w-auto me-2">
+                <option>Relevância</option>
+                <option>Menor preço</option>
+                <option>Maior preço</option>
+                <option>Mais vendidos</option>
+                <option>Lançamentos</option>
+            </select>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Products -->
+        <div class="row g-4">
+            <!-- Produto 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="product-card">
+                    <div class="product-header">
+                        <img src="img/amd.jpeg" alt="AMD Radeon RX 6600" class="product-image">
+                        <h3 class="product-title">Placa de Video RX 6600 CLD 8G</h3>
+                        <p class="product-desc">ASRock AMD Radeon, 8GB, GDDR6-90-GA2RZZ-00UANF</p>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/AMD_Logo.svg/320px-AMD_Logo.svg.png" alt="AMD Logo" class="brand-logo">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-price">R$ 1.500,00</div>
+                        <div class="payment-option">À vista no pix ou em 10x</div>
+                        <div class="installments">de R$ 188,00</div>
+                        <div class="mt-4">
+                            <button class="btn-comprar w-100 py-2">
+                                <i class="bi bi-cart-plus me-2"></i> COMPRAR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="product-card">
+                    <div class="product-header">
+                        <img src="img/amd.jpeg" alt="AMD Radeon RX 6600" class="product-image">
+                        <h3 class="product-title">Placa de Video RX 6600 CLD 8G</h3>
+                        <p class="product-desc">ASRock AMD Radeon, 8GB, GDDR6-90-GA2RZZ-00UANF</p>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/AMD_Logo.svg/320px-AMD_Logo.svg.png" alt="AMD Logo" class="brand-logo">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-price">R$ 1.500,00</div>
+                        <div class="payment-option">À vista no pix ou em 10x</div>
+                        <div class="installments">de R$ 188,00</div>
+                        <div class="mt-4">
+                            <button class="btn-comprar w-100 py-2">
+                                <i class="bi bi-cart-plus me-2"></i> COMPRAR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="product-card">
+                    <div class="product-header">
+                        <img src="img/amd.jpeg" alt="AMD Radeon RX 6600" class="product-image">
+                        <h3 class="product-title">Placa de Video RX 6600 CLD 8G</h3>
+                        <p class="product-desc">ASRock AMD Radeon, 8GB, GDDR6-90-GA2RZZ-00UANF</p>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/AMD_Logo.svg/320px-AMD_Logo.svg.png" alt="AMD Logo" class="brand-logo">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-price">R$ 1.500,00</div>
+                        <div class="payment-option">À vista no pix ou em 10x</div>
+                        <div class="installments">de R$ 188,00</div>
+                        <div class="mt-4">
+                            <button class="btn-comprar w-100 py-2">
+                                <i class="bi bi-cart-plus me-2"></i> COMPRAR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produto 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="product-card">
+                    <div class="product-header">
+                        <img src="img/amd.jpeg" alt="AMD Radeon RX 6600" class="product-image">
+                        <h3 class="product-title">Placa de Video RX 6600 CLD 8G</h3>
+                        <p class="product-desc">ASRock AMD Radeon, 8GB, GDDR6-90-GA2RZZ-00UANF</p>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/AMD_Logo.svg/320px-AMD_Logo.svg.png" alt="AMD Logo" class="brand-logo">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-price">R$ 1.500,00</div>
+                        <div class="payment-option">À vista no pix ou em 10x</div>
+                        <div class="installments">de R$ 188,00</div>
+                        <div class="mt-4">
+                            <button class="btn-comprar w-100 py-2">
+                                <i class="bi bi-cart-plus me-2"></i> COMPRAR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produto 5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="product-card">
+                    <div class="product-header">
+                        <img src="img/amd.jpeg" alt="AMD Radeon RX 6600" class="product-image">
+                        <h3 class="product-title">Placa de Video RX 6600 CLD 8G</h3>
+                        <p class="product-desc">ASRock AMD Radeon, 8GB, GDDR6-90-GA2RZZ-00UANF</p>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/AMD_Logo.svg/320px-AMD_Logo.svg.png" alt="AMD Logo" class="brand-logo">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-price">R$ 1.500,00</div>
+                        <div class="payment-option">À vista no pix ou em 10x</div>
+                        <div class="installments">de R$ 188,00</div>
+                        <div class="mt-4">
+                            <button class="btn-comprar w-100 py-2">
+                                <i class="bi bi-cart-plus me-2"></i> COMPRAR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produto 6 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="product-card">
+                    <div class="product-header">
+                        <img src="img/amd.jpeg" alt="AMD Radeon RX 6600" class="product-image">
+                        <h3 class="product-title">Placa de Video RX 6600 CLD 8G</h3>
+                        <p class="product-desc">ASRock AMD Radeon, 8GB, GDDR6-90-GA2RZZ-00UANF</p>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/AMD_Logo.svg/320px-AMD_Logo.svg.png" alt="AMD Logo" class="brand-logo">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-price">R$ 1.500,00</div>
+                        <div class="payment-option">À vista no pix ou em 10x</div>
+                        <div class="installments">de R$ 188,00</div>
+                        <div class="mt-4">
+                            <button class="btn-comprar w-100 py-2">
+                                <i class="bi bi-cart-plus me-2"></i> COMPRAR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <div class="mt-3">
+                <p class="mb-0">InfoFenix &copy; 2025 - Todos os direitos reservados</p>
+                <p class="mb-0">Desenvolvido com <i class="bi bi-heart-fill text-danger"></i> para gamers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
